@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  /* Sthitha — "steady, established" — design tokens */
+  --bedrock: #17140f;       /* near-black, warm — primary ink */
+  --stone: #ece5d3;         /* warm paper ground */
+  --stone-deep: #ded4b9;    /* darker paper for cards/borders */
+  --navy: #1c2b30;          /* deep steady surface (dark sections) */
+  --navy-deep: #121d21;
+  --ochre: #b3812c;         /* milestone / achievement accent */
+  --ochre-bright: #d8a24a;
+  --moss: #3c5a45;          /* growth accent */
+  --moss-bright: #5c7f61;
+  --cream: #f7f3e8;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--stone);
+}
+
+body {
+  background: var(--stone);
+  color: var(--bedrock);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--ochre);
+  color: var(--cream);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--stone);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--stone-deep);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ochre);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.contour-bg {
+  background-image:
+    repeating-radial-gradient(circle at 15% 20%, transparent 0, transparent 38px, rgba(23, 20, 15, 0.035) 39px, transparent 40px),
+    repeating-radial-gradient(circle at 85% 70%, transparent 0, transparent 52px, rgba(23, 20, 15, 0.035) 53px, transparent 54px);
+}
+
+.contour-drift {
+  animation-name: contour-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes contour-drift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(-36px, 10px); }
+  100% { transform: translate(0, 0); }
+}
+
+.ambient-orb {
+  animation: ambient-float 22s ease-in-out infinite;
+}
+.ambient-orb-2 {
+  animation: ambient-float 28s ease-in-out infinite reverse;
+}
+@keyframes ambient-float {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -40px) scale(1.08); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
