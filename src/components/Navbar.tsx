@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -35,21 +36,26 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto max-w-7xl px-6 lg:px-10 flex items-center justify-between h-20">
-        <Link href="/" className="flex items-baseline gap-2 group">
-          <span className="font-display text-2xl font-semibold tracking-tight text-[var(--bedrock)]">
-            Sthitha&rsquo;s
-          </span>
+        <Link href="/" className="flex items-center gap-3 group">
+          <Image
+            src="/logo-sthithas.png"
+            alt="Sthitha's"
+            width={1219}
+            height={758}
+            priority
+            className="h-14 w-auto"
+          />
           <span className="hidden sm:block font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ochre)] group-hover:tracking-[0.3em] transition-all duration-300">
             Training &amp; Placement
           </span>
         </Link>
 
-        <div className="hidden lg:flex items-center gap-9">
+        <div className="hidden lg:flex items-center gap-6 xl:gap-9">
           {LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`relative font-medium text-sm transition-colors group ${
+              className={`relative whitespace-nowrap font-medium text-sm transition-colors group ${
                 pathname === l.href.split("#")[0] && l.href.includes("#") === false
                   ? "text-[var(--bedrock)]"
                   : "text-[var(--bedrock)]/75 hover:text-[var(--bedrock)]"
@@ -61,7 +67,7 @@ export default function Navbar() {
           ))}
           <Link
             href="/contact"
-            className="rounded-full bg-[var(--bedrock)] text-[var(--stone)] text-sm font-medium px-5 py-2.5 hover:bg-[var(--ochre)] hover:text-[var(--bedrock)] transition-colors duration-300"
+            className="whitespace-nowrap rounded-full bg-[var(--bedrock)] text-[var(--stone)] text-sm font-medium px-5 py-2.5 hover:bg-[var(--ochre)] hover:text-[var(--bedrock)] transition-colors duration-300"
           >
             Get Placed
           </Link>

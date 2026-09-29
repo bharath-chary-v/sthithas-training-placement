@@ -4,17 +4,41 @@ import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Reveal from "./Reveal";
 
+const CONTACT_EMAIL = "Sthithakoushalamtech@gmail.com";
+const CONTACT_PHONE = "+91 73864 68158";
+
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
+    setError("");
+    const data = Object.fromEntries(new FormData(e.currentTarget));
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ...data,
+          _subject: `[Placements Enquiry] ${data.interest} — ${data.name}`,
+          _replyto: data.email,
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const json = await res.json();
+      if (!res.ok || String(json.success) !== "true") {
+        throw new Error(json.message || "Failed to send");
+      }
       setSubmitted(true);
-    }, 900);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Something went wrong.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -41,6 +65,17 @@ export default function Contact() {
                   <span className="text-sm text-[var(--stone)]/75">{t}</span>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-12 pt-10 border-t border-[var(--stone)]/10 space-y-4">
+              <a href={`mailto:${CONTACT_EMAIL}`} className="flex items-center gap-4 group">
+                <span className="font-mono text-xs uppercase tracking-wider text-[var(--ochre-bright)] w-14">Email</span>
+                <span className="text-[var(--stone)]/85 group-hover:text-[var(--stone)] transition-colors break-all">{CONTACT_EMAIL}</span>
+              </a>
+              <a href={`tel:${CONTACT_PHONE.replace(/\s/g, "")}`} className="flex items-center gap-4 group">
+                <span className="font-mono text-xs uppercase tracking-wider text-[var(--ochre-bright)] w-14">Phone</span>
+                <span className="text-[var(--stone)]/85 group-hover:text-[var(--stone)] transition-colors">{CONTACT_PHONE}</span>
+              </a>
             </div>
           </Reveal>
 
@@ -92,6 +127,11 @@ export default function Contact() {
                     >
                       {loading ? "Sending..." : "Request a Callback"}
                     </button>
+                    {error && (
+                      <p className="text-sm text-red-700">
+                        {error} Please try again or email us at {CONTACT_EMAIL}.
+                      </p>
+                    )}
                   </motion.form>
                 ) : (
                   <motion.div
