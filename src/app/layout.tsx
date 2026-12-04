@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import GrowthLine from "@/components/GrowthLine";
 import AnimatedBackground from "@/components/AnimatedBackground";
 import Footer from "@/components/Footer";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
   title: "Sthitha's Training & Placement | Train. Develop. Place.",
@@ -46,6 +47,7 @@ export default function RootLayout({
         <GrowthLine />
         <main>{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
